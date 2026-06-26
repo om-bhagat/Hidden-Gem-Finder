@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+            <title> Hidden Gem Finder</title>
+
+            <link rel ="stylesheet" href="style.css" />
+    </head>
+    <body>
+
+        <header class="hero">
+            <nav class="navbar">
+                <h1>Hidden Gems Finder</h1>
+                <button id = "showFavoritesBtn">Favorites</button>
+            </nav>
+
+            <div class="hero-content">
+                <h2>Find hidden gems across the United States</h2>
+                <p>
+                    Discover parks, cafes, murals, viewpoints, trails, beaches, historic places, and peaceful local spots.
+                </p>
+
+                <div class="search-box">
+                    <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search place, city, state, or keyword..."
+                />
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="nature">Nature</option>
+                    <option value="food">Food</option>
+                    <option value="art">Art</option>
+                    <option value="quiet">Quiet Spot</option>
+                    <option value="view">Viewpoint</option>
+                    <option value="history">History</option>
+                    <option value="beach">Beach</option>
+                </select>
+
+                <button id="searchBtn">Search</button>
+            </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="map-section">
+                <h2>Select a State</h2>
+                <p>
+                    Move your mouse over a state to highlight it.
+                    Click a state to filter hidden gems.
+                </p>
+
+                <div class="selected-state-box">
+                    <span>Selected State: <strong id="selectedStateText">All States</strong></span>
+                    <button id="clearStateBtn">Clear State</button>
+                </div>
+                
+                <div id="usMap" class="us-map"></div>
+            </section>
+
+            <section class="section-header">
+                <h2 id="resultsTitle">Hidden Gems Across the United States</h2>
+                <p id="resultCount"></p>
+            </section>
+
+            <section id="spotsContainer" class="spots-grid"></section>
+        </main>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+
+                <h2 id="modalTitle"></h2>
+                <p id="modalCategory"></p>
+                <p id="modalDescription"></p>
+                <p id="modalLocation"></p>
+                <p id="modalTip"></p>
+                
+                <a id = "modalLearnMore" class = "learn-more-btn" href="#" target="_blank">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made for explorers who want to discover more than the usual tourist places.</p>
+        </footer>
+
+        <!-- Map Libraries -->
+         <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+         <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+         <script src="script.js"></script>
+    </body>
+</html>
